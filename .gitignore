@@ -1,0 +1,12 @@
+.context-diet/
+raw/
+snapshots/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+.worktrees/
+venv/
+.env
+.env.*
+test-results/

@@ -1,0 +1,42 @@
+{
+  "hosts": {
+    "claude-code": {"enabled": true,  "log": {"type": "claude-code", "root": "~/.claude/projects"}},
+    "codex":       {"enabled": true,  "log": {"type": "codex",       "root": "~/.codex/sessions"}},
+    "copilot":     {"enabled": false, "log": {"type": "notes",       "root": "~/.copilot/session-state", "glob": "**/*.md"}}
+  },
+  "skill_roots": [
+    {"scope": "claude-user", "path": "~/.claude/skills", "mode": "proposable"},
+    {"scope": "codex-user",  "path": "~/.codex/skills",  "mode": "proposable"},
+    {"scope": "agents-user", "path": "~/.agents/skills", "mode": "observe_only"},
+    {"scope": "project", "glob": ["C:/work/*/.claude/skills", "C:/work/*/.agents/skills"], "mode": "proposable"}
+  ],
+  "observe_only_markers": ["plugins", "synced", ".system"],
+  "exclude_cwds": [],
+  "protected_paths": ["~/.claude", "~/.codex", "~/.agents"],
+  "denylist_path": "~/.wikiskill-private/denylist.txt",
+  "first_run_lookback_days": 30,
+  "max_skills_per_run": 4,
+  "max_failure_traces": 5,
+  "max_success_traces": 3,
+  "trace_max_chars": 15000,
+  "max_episode_records": 400,
+  "tool_error_threshold": 3,
+  "correction_phrases": [
+    "違う", "ちがう", "そうじゃな", "そうではな", "じゃなくて", "ではなくて", "やり直", "もう一度", "もう一回",
+    "元に戻", "戻して", "間違", "勝手に", "頼んでない", "頼んでいない", "言ってない", "言っていない",
+    "やめて", "おかしい", "直ってない", "直っていない", "できてない", "できていない", "なっていない", "動かない",
+    "that's not", "that is not", "not what i", "wrong", "undo", "revert", "try again", "redo",
+    "i said", "why did you", "still not", "doesn't work", "does not work", "didn't work"
+  ],
+  "min_evidence_for_proposal": 3,
+  "max_proposals_per_run": 2,
+  "review_after_days": 28,
+  "archive_after_days": 90,
+  "raw_retention_days": 56,
+  "log_retention_days": 56,
+  "engine_order": ["claude", "codex"],
+  "engines": {
+    "claude": {"command": "claude", "model": "opus", "effort": "high", "max_turns": 150},
+    "codex":  {"command": "codex",  "model": "",     "effort": "high"}
+  }
+}
