@@ -77,6 +77,18 @@ git commit -m "chore: 設定を自分の環境に合わせる"
 
 Codex で週次バッチを動かす経路（`codex exec`）は、作者の環境では予行（`-DryRun`）と作り物のエンジンでの試験までの確認です。Codex だけで使うときは、手順 6 の前に 1 回手で実行し、`reports/` のレポートが `status: ok` になることを確かめてください。
 
+#### どちらを使うかは 3 か所で選べます
+
+Codex が必須の処理も、Claude Code が必須の処理もありません。
+
+| 選ぶもの | 選び方 | 既定 |
+|---|---|---|
+| ログを読む相手 | `config/wikiskill.json` の `hosts` の `enabled` | 両方 |
+| 対話用スキルを入れる先（手順 5） | `install-skill.ps1 -Agent claude` / `codex` / `both` | `both` |
+| 週次バッチを動かすエンジン（手順 6） | `register-task.ps1 -Engine claude` / `codex` / `auto`（`run-weekly.ps1` も同じ） | `auto` |
+
+`auto` は、設定の `engine_order` の順に試し、動かなければ次のエンジンに切り替えます。片方に固定したいときは `-Engine` で名前を指定します。
+
 ### 4. 動くか確かめる
 
 ```powershell
@@ -97,7 +109,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File batch/run-weekly.ps1 -Engine
 ```powershell
 # 先に、何をするかだけ見る
 powershell -NoProfile -ExecutionPolicy Bypass -File batch/install-skill.ps1 -WhatIf
-# 実行
+# 実行（片方だけに入れるなら、末尾に -Agent claude か -Agent codex を付ける）
 powershell -NoProfile -ExecutionPolicy Bypass -File batch/install-skill.ps1
 ```
 
@@ -108,7 +120,7 @@ Windows のタスクスケジューラに「WikiSkill Weekly」（毎週月曜 1
 ```powershell
 # 先に、登録の内容だけ見る
 powershell -NoProfile -ExecutionPolicy Bypass -File batch/register-task.ps1 -WhatIf
-# 登録（時刻を変えるなら -At '20:00' のように付ける）
+# 登録（時刻を変えるなら -At '20:00'、エンジンを固定するなら -Engine claude か -Engine codex を付ける）
 powershell -NoProfile -ExecutionPolicy Bypass -File batch/register-task.ps1
 # やめるとき
 powershell -NoProfile -ExecutionPolicy Bypass -File batch/unregister-task.ps1

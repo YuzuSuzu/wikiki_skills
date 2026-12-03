@@ -1,15 +1,23 @@
 ﻿# batch/install-skill.ps1
 # 対話用スキル（skill/wikiskill）を、Claude Code と Codex の両方の置き場へ入れる。
 # -WhatIf を付けると、何もせずに写す先だけ表示する。置き場が無いエージェントはとばす。
+#   -Agent both|claude|codex  入れる先（既定は both。片方だけ使うなら claude か codex）
+#   -Destinations <フォルダ>   置き場を直接指定する（指定すると -Agent より優先）
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    [string[]]$Destinations = @(
-        (Join-Path $env:USERPROFILE '.claude\skills'),
-        (Join-Path $env:USERPROFILE '.codex\skills')
-    )
+    [ValidateSet('both', 'claude', 'codex')][string]$Agent = 'both',
+    [string[]]$Destinations
 )
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+if (-not $Destinations) {
+    $Roots = @{
+        claude = (Join-Path $env:USERPROFILE '.claude\skills')
+        codex  = (Join-Path $env:USERPROFILE '.codex\skills')
+    }
+    $Destinations = if ($Agent -eq 'both') { @($Roots['claude'], $Roots['codex']) } else { @($Roots[$Agent]) }
+}
 
 $Source = Join-Path (Split-Path -Parent $PSScriptRoot) 'skill\wikiskill'
 if (-not (Test-Path (Join-Path $Source 'SKILL.md'))) { throw "スキルの元がありません: $Source" }
